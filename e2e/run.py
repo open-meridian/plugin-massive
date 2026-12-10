@@ -270,7 +270,7 @@ def run():
          and by_key["trades"]["recorded"] >= 3 and datasets["listings"] == 3
          and datasets["reads_instruments"] is True and datasets["streamed"] >= 1
          and datasets["backfills_a_restart"] is True
-         and by_key["live_delayed"]["entitled_at_vendor"] == "No: the plan is Advanced (real time)",
+         and by_key["live_delayed"]["entitled_at_vendor"] == "No: the plan is real time",
          f"step 9, read_datasets: {datasets}")
     shown = page(INSTANCE, "admin", "/datasets")
     must(f"{DAILY}" in shown and "671.42" not in shown and "<h2>Served</h2>" in shown,

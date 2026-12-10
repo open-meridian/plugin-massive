@@ -22,10 +22,11 @@ the paid plans serve the rest, as your plan includes it.
    Developer: 15-minute delayed** or **Advanced: real time**. On a business
    plan, choose by its data: real time with Full Market, 15-minute delayed
    with Full Market Delayed, end of day with neither. Massive's answers do
-   not say a plan's tier, so you say it here; each is Starter or Developer:
-   15-minute delayed until you choose. The plugin records into the dataset
-   of that timeliness, paces its calls to the plan (five a minute on Basic),
-   and streams only what the plan includes.
+   not say a plan's tier, so you say it here; each is **Starter or
+   Developer: 15-minute delayed** until you choose. The plugin records into
+   the dataset of that timeliness and streams only what the plan includes.
+   Set to end of day, it reads daily bars and option contracts' terms and
+   keeps to five calls a minute, on a business plan too.
 
 **Connection** then says under Key whether the key is set, never its value,
 whether Massive answered it, and each plan as you set it. With none, "No key

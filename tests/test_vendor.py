@@ -5,14 +5,16 @@ alone, a 429 waited out, a refusal raised, the pace a plan allows."""
 from __future__ import annotations
 
 import json
+import tomllib
 from collections.abc import Mapping
 from pathlib import Path
 
 import pytest
 from meridian.edge import RawStore
 
+from massive import ws
 from massive.settings import Credentials
-from massive.vendor import API, Massive, NoKey, RateLimiter, Response, VendorError
+from massive.vendor import API, USER_AGENT, Massive, NoKey, RateLimiter, Response, VendorError
 
 KEY = Credentials("massive-test-key-000000000000000000000001")
 
@@ -117,3 +119,10 @@ def test_the_pace_of_an_end_of_day_plan() -> None:
     limiter.acquire()
     limiter.acquire()
     assert slept == [12.0]
+
+
+def test_the_user_agent_names_this_version() -> None:
+    pyproject = Path(__file__).resolve().parents[1] / "pyproject.toml"
+    version = tomllib.loads(pyproject.read_text())["project"]["version"]
+    assert USER_AGENT.startswith(f"meridian-massive/{version} ")
+    assert ws.USER_AGENT == USER_AGENT

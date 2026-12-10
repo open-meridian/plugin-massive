@@ -56,16 +56,11 @@ REAL_TIME, DELAYED, END_OF_DAY = "real_time", "delayed", "end_of_day"
 TIMELINESS = (END_OF_DAY, DELAYED, REAL_TIME)
 #: Massive's tiers that serve each timeliness, as its pricing names them.
 TIER = {END_OF_DAY: "Basic", DELAYED: "Starter or Developer", REAL_TIME: "Advanced"}
-#: What each timeliness serves, in words.
-SERVES = {END_OF_DAY: "end of day", DELAYED: "15-minute delayed", REAL_TIME: "real time"}
+#: What each timeliness serves, in words: a page's sentences say it alone.
+TIMELINESS_SAID = {END_OF_DAY: "end of day", DELAYED: "15-minute delayed", REAL_TIME: "real time"}
 #: Each plan's name wherever a page says it: a choice's label and a plan's row.
-SAID = {value: f"{TIER[value]}: {SERVES[value]}" for value in TIMELINESS}
+SAID = {value: f"{TIER[value]}: {TIMELINESS_SAID[value]}" for value in TIMELINESS}
 CHOICES = tuple(Choice(value, SAID[value]) for value in TIMELINESS)
-
-
-def named(value: str) -> str:
-    """A plan's name inside a sentence: `Advanced (real time)`."""
-    return f"{TIER[value]} ({SERVES[value]})"
 
 
 def _plan(asset: str, basic: str) -> str:

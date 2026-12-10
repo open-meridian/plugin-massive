@@ -2,7 +2,7 @@
 
 ## 0.4.1
 
-The Stocks and Options plan choices are named by Massive's tiers and point to the account's subscriptions page.
+The Stocks plan and Options plan choices are named by Massive's tiers, and their descriptions link the account's subscriptions page (#14).
 
 ## 0.4.0
 
