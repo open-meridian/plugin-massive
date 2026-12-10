@@ -15,8 +15,9 @@ sections cover what is Massive's own.
 
 ## One dataset per timeliness
 
-Massive sells stocks and options as separate plans, each real time, delayed
-15 minutes or end of day. The plugin declares each kind twice, real time and
+Massive sells stocks and options as separate plans. Its individual plans
+are Basic (end of day), Starter or Developer (15-minute delayed) and
+Advanced (real time). The plugin declares each kind twice, real time and
 delayed, and records into the one your plan serves, as you set it in
 Settings; a read of the other is declined, not covered.
 

@@ -15,9 +15,12 @@ as its aggregator.
 | `options`, `options_delayed` | An underlying's option chain: each series' terms by OCC symbol, its open interest and volume, its trades streamed, and on a real-time plan its quotes |
 
 **One dataset per timeliness.** Massive sells stocks and options as separate
-plans, each real time, delayed 15 minutes or end of day; you say which in
-Settings, and the plugin records into the dataset your plan serves. The free
-plan serves daily bars and option contracts' terms.
+plans. Its individual plans are Basic (end of day), Starter or Developer
+(15-minute delayed) and Advanced (real time). You say which in Settings, as
+your plans are named at
+[massive.com/dashboard/subscriptions](https://massive.com/dashboard/subscriptions),
+and the plugin records into the dataset your plan serves. Basic, the free
+plan, serves daily bars and option contracts' terms.
 
 **A Massive API key is needed**, from your Massive dashboard. It is a secret
 setting: sent to Massive alone, never logged or shown. Massive's terms are

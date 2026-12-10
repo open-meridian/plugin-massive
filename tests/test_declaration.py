@@ -114,5 +114,17 @@ def test_the_settings_in_the_data_roles_order() -> None:
     key, stocks, options, sample = SETTINGS
     assert key.secret and key.required
     assert stocks.default == options.default == "delayed"
-    assert [c.value for c in stocks.choices] == ["real_time", "delayed", "end_of_day"]
+    assert [(c.value, c.label) for c in stocks.choices] == [
+        ("end_of_day", "Basic: end of day"),
+        ("delayed", "Starter or Developer: 15-minute delayed"),
+        ("real_time", "Advanced: real time"),
+    ]
+    assert options.choices == stocks.choices
+    for setting, plan in ((stocks, "Stocks"), (options, "Options")):
+        assert f"Massive {plan} plan, as named under Your plans" in setting.description
+        assert "https://massive.com/dashboard/subscriptions" in setting.description
+        assert f'"{plan} Basic"' in setting.description
+        assert "Full Market Delayed" in setting.description
+        assert "five calls a minute" in setting.description
+    assert "contract terms only" in options.description
     assert sample.developer

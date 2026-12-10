@@ -261,7 +261,7 @@ def run():
     connection = call(f"{INSTANCE}__read_connection")
     must(connection["mode"] == "Sample data"
          and connection["credentials"] == [{"label": "API key", "set": False}]
-         and connection["stocks_plan"] == "Real time"
+         and connection["stocks_plan"] == "Advanced: real time"
          and connection["sessions"] >= 1,
          f"step 9, read_connection: {connection}")
     datasets = call(f"{INSTANCE}__read_datasets")

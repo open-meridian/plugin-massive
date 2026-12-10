@@ -39,7 +39,7 @@ from .convert import NEW_YORK
 from .declared import CATALOGUE, EQUITY_SOURCE, OPTIONS_SOURCE
 from .lake import DAILY, LIVE, LIVE_DELAYED, PRICE, QUOTE, TRADES, TRADES_DELAYED, Lake
 from .records import ConnectionRead, DatasetsRead, Served, SessionRead, Want
-from .settings import END_OF_DAY, REAL_TIME, SAID, Config
+from .settings import END_OF_DAY, REAL_TIME, SAID, TIMELINESS_SAID, Config
 from .source import MassiveSource
 from .stream import Streamer
 from .vendor import EOD_PER_MINUTE, NS, PAID_PER_MINUTE, STREAMS, Massive, Usage
@@ -165,8 +165,8 @@ def connection_read(state: State) -> ConnectionRead:
         mode, detail = "Live", "Massive answers the key."
     answered = config.sample_data or bool(known and known.answered)
     entitled = (
-        f"Stocks: {SAID[stocks].lower()}; options: {SAID[options].lower()}, as the plans "
-        "are set in Settings"
+        f"Stocks: {TIMELINESS_SAID[stocks]}; options: {TIMELINESS_SAID[options]}, "
+        "as the plans are set in Settings"
         if answered
         else ""
     )
@@ -237,15 +237,15 @@ def at_vendor(state: State, key: str, connection: ConnectionRead) -> str:
         plan = config.timeliness(asset)
         in_force = real_time if plan == REAL_TIME else delayed
         if plan == END_OF_DAY and not (asset == "options" and key == delayed):
-            return "No: the plan is end of day"
+            return "No: the plan is " + TIMELINESS_SAID[END_OF_DAY]
         if key != in_force:
-            return "No: the plan is " + SAID[plan].lower()
+            return "No: the plan is " + TIMELINESS_SAID[plan]
     if connection.mode == "Sample data":
         return "Yes"
     if connection.mode == "No key" or not connection.entitled_at_vendor:
         return "Not asked yet"
     if key == OPTIONS_DELAYED and config.timeliness("options") == END_OF_DAY:
-        return "Series only: the plan is end of day"
+        return "Series only: the plan is " + TIMELINESS_SAID[END_OF_DAY]
     return "Yes, as the plan is set"
 
 

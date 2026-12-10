@@ -22,9 +22,9 @@ plans serve.
 
 ## Rate-limited
 
-On an end-of-day plan Massive allows five calls a minute; the plugin waits
-between calls, and a 429 is waited out. **Connection**'s Limits and use
-counts both.
+Massive allows five calls a minute on Basic, and the plugin keeps to that
+whenever a plan is set to end of day; it waits between calls, and a 429 is
+waited out. **Connection**'s Limits and use counts both.
 
 ## The stream is waiting or refused
 
