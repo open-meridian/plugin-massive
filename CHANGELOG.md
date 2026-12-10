@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1
+
+The Stocks and Options plan choices are named by Massive's tiers and point to the account's subscriptions page.
+
 ## 0.4.0
 
 SDK 0.38.0, contract 31: runs on a core of contract 31, which refuses older plugins.

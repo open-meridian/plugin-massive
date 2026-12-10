@@ -85,7 +85,11 @@ def test_the_connection_page_and_its_tool_read_one_source(client: PageClient) ->
     data = answer.data
     assert data["mode"] == "Sample data" and data["sessions"] == 1
     assert [c["label"] for c in data["credentials"]] == ["API key"]
-    assert data["stocks_plan"] == "Real time" and data["exchanges"] == 0
+    assert data["stocks_plan"] == "Advanced: real time" and data["exchanges"] == 0
+    assert data["entitled_at_vendor"] == (
+        "Stocks Advanced (real time); Options Advanced (real time), as the plans are set in "
+        "Settings"
+    )
     assert [s["cluster"] for s in data["streams"]] == ["stocks", "options"]
 
 
@@ -105,7 +109,7 @@ def test_the_datasets_page_and_its_tool_read_one_source(client: PageClient) -> N
         "options_delayed",
     ]
     assert by_key["daily"]["recorded"] >= 1 and by_key["daily"]["entitled_at_vendor"] == "Yes"
-    assert by_key["live_delayed"]["entitled_at_vendor"] == "No: the plan is real time"
+    assert by_key["live_delayed"]["entitled_at_vendor"] == "No: the plan is Advanced (real time)"
     assert data["backfills_a_restart"] is True and data["listings"] == 1
     assert {w["want_id"] for w in data["wants"]} == {"WNT-1", "WNT-2"}
 
@@ -120,11 +124,14 @@ def test_a_key_is_never_shown(tmp_path: Path) -> None:
             assert KEY.key not in client.get(path, "admin", tab=tab).text
     data = client.call_tool("read_connection").data
     assert KEY.key not in str(data) and data["credentials"][0]["set"] is True
-    assert data["stocks_plan"] == "Delayed 15 minutes" and data["options_plan"] == "End of day"
+    assert data["stocks_plan"] == "Starter or Developer: 15-minute delayed"
+    assert data["options_plan"] == "Basic: end of day"
     served = {s["key"]: s for s in client.call_tool("read_datasets").data["served"]}
-    assert served["live"]["entitled_at_vendor"] == "No: the plan is delayed 15 minutes"
-    assert served["options"]["entitled_at_vendor"] == "No: the plan is end of day"
-    assert served["options_delayed"]["entitled_at_vendor"] != "No: the plan is end of day"
+    assert served["live"]["entitled_at_vendor"] == (
+        "No: the plan is Starter or Developer (15-minute delayed)"
+    )
+    assert served["options"]["entitled_at_vendor"] == "No: the plan is Basic (end of day)"
+    assert served["options_delayed"]["entitled_at_vendor"] != "No: the plan is Basic (end of day)"
 
 
 def test_the_figures_are_the_roles(tmp_path: Path) -> None:

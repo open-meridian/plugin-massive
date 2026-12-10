@@ -14,7 +14,11 @@ data last.
   then what it is: `tiingo_api_token`, `alpaca_api_key_id`).
 - **Stocks plan** (`stocks_timeliness`) and **Options plan**
   (`options_timeliness`), each a choice: what the key's plan serves of that
-  asset class -- `real_time`, `delayed` (15 minutes) or `end_of_day`.
+  asset class -- `end_of_day`, `delayed` (15 minutes) or `real_time`, each
+  labelled by Massive's tiers (Basic; Starter or Developer; Advanced) as the
+  account's subscriptions page names them. A business plan is chosen by its
+  data: Full Market real time, Full Market Delayed 15 minutes, and with
+  neither expansion trades and quotes at end of day.
   Massive sells stocks and options as separate subscriptions, each tiered
   by timeliness, and a key reaches whatever its plans include; Massive's
   answers do not say a plan's tier, so the account holder says it here. The
@@ -48,14 +52,29 @@ STOCKS_TIMELINESS = "stocks_timeliness"
 OPTIONS_TIMELINESS = "options_timeliness"
 SAMPLE_DATA = "sample_data"
 REAL_TIME, DELAYED, END_OF_DAY = "real_time", "delayed", "end_of_day"
-TIMELINESS = (REAL_TIME, DELAYED, END_OF_DAY)
-#: What each timeliness is called wherever a page says it.
-SAID = {
-    REAL_TIME: "Real time",
-    DELAYED: "Delayed 15 minutes",
-    END_OF_DAY: "End of day",
-}
+#: In Massive's tier order, as the choices are offered.
+TIMELINESS = (END_OF_DAY, DELAYED, REAL_TIME)
+#: Massive's tiers that serve each timeliness, as its pricing names them.
+TIER = {END_OF_DAY: "Basic", DELAYED: "Starter or Developer", REAL_TIME: "Advanced"}
+#: What each timeliness serves, in words.
+SERVES = {END_OF_DAY: "end of day", DELAYED: "15-minute delayed", REAL_TIME: "real time"}
+#: Each plan's name wherever a page says it: a choice's label and a plan's row.
+SAID = {value: f"{TIER[value]}: {SERVES[value]}" for value in TIMELINESS}
 CHOICES = tuple(Choice(value, SAID[value]) for value in TIMELINESS)
+
+
+def named(value: str) -> str:
+    """A plan's name inside a sentence: `Advanced (real time)`."""
+    return f"{TIER[value]} ({SERVES[value]})"
+
+
+def _plan(asset: str, basic: str) -> str:
+    return (
+        f"Your Massive {asset} plan, as named under Your plans at "
+        f'https://massive.com/dashboard/subscriptions (for example "{asset} Basic", '
+        f"{basic}). On a business plan, choose by its data: real time with Full Market, "
+        "15-minute delayed with Full Market Delayed, end of day with neither."
+    )
 
 
 @meridian.settings
@@ -77,23 +96,13 @@ class Declared:
         "Stocks plan",
         default=DELAYED,
         choices=CHOICES,
-        description=(
-            "What your Massive Stocks plan serves: Real time (Advanced, or a business plan "
-            "with real-time data), Delayed 15 minutes (Starter, Developer), or End of day "
-            "(Basic, the free plan, five calls a minute). Live stock data is recorded into the "
-            "dataset of this timeliness."
-        ),
+        description=_plan("Stocks", "five calls a minute"),
     )
     options_timeliness: str = meridian.setting(
         "Options plan",
         default=DELAYED,
         choices=CHOICES,
-        description=(
-            "What your Massive Options plan serves: Real time (Advanced, or a business plan "
-            "with real-time data), Delayed 15 minutes (Starter, Developer), or End of day "
-            "(Basic, the free plan: option contracts' terms only, five calls a minute). Option "
-            "chains are recorded into the dataset of this timeliness."
-        ),
+        description=_plan("Options", "contract terms only, five calls a minute"),
     )
     sample_data: bool = meridian.sample_data(
         description=(
