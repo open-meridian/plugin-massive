@@ -115,9 +115,9 @@ def test_the_settings_in_the_data_roles_order() -> None:
     assert key.secret and key.required
     assert stocks.default == options.default == "delayed"
     assert [(c.value, c.label) for c in stocks.choices] == [
-        ("end_of_day", "Basic: end of day"),
-        ("delayed", "Starter or Developer: 15-minute delayed"),
-        ("real_time", "Advanced: real time"),
+        ("end_of_day", "Basic — end of day"),
+        ("delayed", "Starter or Developer — 15-minute delayed"),
+        ("real_time", "Advanced — real time"),
     ]
     assert options.choices == stocks.choices
     for setting, plan in ((stocks, "Stocks"), (options, "Options")):
