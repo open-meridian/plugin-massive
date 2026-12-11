@@ -18,12 +18,12 @@ the paid plans serve the rest, as your plan includes it.
 2. **Stocks plan** and **Options plan**: each of your Massive plans as
    named under Your plans at
    [massive.com/dashboard/subscriptions](https://massive.com/dashboard/subscriptions)
-   (for example "Stocks Basic") -- **Basic: end of day**, **Starter or
-   Developer: 15-minute delayed** or **Advanced: real time**. On a business
+   (for example "Stocks Basic") -- **Basic — end of day**, **Starter or
+   Developer — 15-minute delayed** or **Advanced — real time**. On a business
    plan, choose by its data: real time with Full Market, 15-minute delayed
    with Full Market Delayed, end of day with neither. Massive's answers do
    not say a plan's tier, so you say it here; each is **Starter or
-   Developer: 15-minute delayed** until you choose. The plugin records into
+   Developer — 15-minute delayed** until you choose. The plugin records into
    the dataset of that timeliness and streams only what the plan includes.
    Set to end of day, it reads daily bars and option contracts' terms and
    keeps to five calls a minute, on a business plan too.

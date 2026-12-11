@@ -59,7 +59,7 @@ TIER = {END_OF_DAY: "Basic", DELAYED: "Starter or Developer", REAL_TIME: "Advanc
 #: What each timeliness serves, in words: a page's sentences say it alone.
 TIMELINESS_SAID = {END_OF_DAY: "end of day", DELAYED: "15-minute delayed", REAL_TIME: "real time"}
 #: Each plan's name wherever a page says it: a choice's label and a plan's row.
-SAID = {value: f"{TIER[value]}: {TIMELINESS_SAID[value]}" for value in TIMELINESS}
+SAID = {value: f"{TIER[value]} — {TIMELINESS_SAID[value]}" for value in TIMELINESS}
 CHOICES = tuple(Choice(value, SAID[value]) for value in TIMELINESS)
 
 
